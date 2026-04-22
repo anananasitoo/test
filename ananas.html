@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>КиберБезопасность для пенсионеров | Защити себя от мошенников</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f5f5;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        /* ШАПКА - крупно и контрастно */
+        .header {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid #FF0000;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 1.5rem;
+            font-weight: bold;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* КНОПКИ БЫСТРОГО ДЕЙСТВИЯ - крупные, чёрно-белые */
+        .emergency-buttons {
+            background: #1a1a1a;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 3px solid #FF0000;
+        }
+
+        .emergency-btn {
+            display: inline-block;
+            background: #000000;
+            color: #FFFFFF;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 20px 35px;
+            border-radius: 60px;
+            border: 3px solid #FFFFFF;
+            transition: all 0.3s ease;
+            text-align: center;
+            min-width: 250px;
+            letter-spacing: 1px;
+        }
+
+        .emergency-btn:hover {
+            background: #FF0000;
+            color: #FFFFFF;
+            border-color: #FFFFFF;
+            transform: scale(1.05);
+        }
+
+        .emergency-btn.police {
+            border-color: #FF0000;
+        }
+
+        .emergency-btn.bank {
+            border-color: #00AA00;
+        }
+
+        /* Основное содержание */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Обучающие карточки */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #000000;
+            text-align: center;
+            margin: 40px 0 25px 0;
+            padding-bottom: 10px;
+            border-bottom: 4px solid #000000;
+            display: inline-block;
+            width: auto;
+        }
+
+        .title-center {
+            text-align: center;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #FFFFFF;
+            border: 3px solid #000000;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #000000;
+            margin-bottom: 15px;
+            border-left: 6px solid #FF0000;
+            padding-left: 15px;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            color: #222222;
+            margin-bottom: 15px;
+        }
+
+        .card .danger {
+            color: #FF0000;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .card .safe {
+            color: #006600;
+            font-weight: bold;
+        }
+
+        /* ТЕСТ */
+        .test-section {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 40px 30px;
+            border-radius: 30px;
+            margin: 40px 0;
+        }
+
+        .test-section h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #FFFFFF;
+        }
+
+        .question-block {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 8px solid #FF0000;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #FFFFFF;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .answer-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #333333;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .answer-option:hover {
+            background: #FF0000;
+        }
+
+        .answer-option input {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #FF0000;
+        }
+
+        .answer-option label {
+            font-size: 1.05rem;
+            color: #FFFFFF;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .test-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .test-btn {
+            background: #FFFFFF;
+            color: #000000;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .test-btn:hover {
+            background: #FF0000;
+            color: #FFFFFF;
+            transform: scale(1.02);
+        }
+
+        .result-area {
+            background: #FFFFFF;
+            color: #000000;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 25px;
+            display: none;
+        }
+
+        .result-score {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-feedback {
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        /* Памятка */
+        .memory-card {
+            background: #FFFFFF;
+            border: 4px solid #000000;
+            border-radius: 25px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .memory-card h3 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #FF0000;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .rules-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rules-list li {
+            font-size: 1.2rem;
+            padding: 12px 0;
+            padding-left: 35px;
+            margin: 8px 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="red"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>') left center no-repeat;
+            background-size: 24px;
+        }
+
+        /* Подвал */
+        .footer {
+            background: #000000;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            font-size: 1rem;
+        }
+
+        /* Адаптация под телефон */
+        @media (max-width: 700px) {
+            .header h1 { font-size: 2rem; }
+            .header p { font-size: 1.1rem; }
+            .emergency-btn { font-size: 1.2rem; padding: 15px 20px; min-width: 180px; }
+            .section-title { font-size: 1.5rem; }
+            .question-text { font-size: 1.1rem; }
+            .test-btn { font-size: 1rem; padding: 12px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА чёрно-белая -->
+    <div class="header">
+        <h1>🛡️ КИБЕРБЕЗОПАСНОСТЬ ДЛЯ ПЕНСИОНЕРОВ</h1>
+        <p>ЗАЩИТИ СЕБЯ И СВОИ СБЕРЕЖЕНИЯ ОТ МОШЕННИКОВ</p>
+    </div>
+
+    <!-- КНОПКИ БЫСТРОГО ВЫЗОВА ПОМОЩИ - крупные, контрастные -->
+    <div class="emergency-buttons">
+        <a href="tel:102" class="emergency-btn police">📞 ПОЛИЦИЯ - 102</a>
+        <a href="tel:112" class="emergency-btn">🚨 ЕДИНАЯ СЛУЖБА - 112</a>
+        <a href="tel:900" class="emergency-btn bank">🏦 БАНК (СБЕР) - 900</a>
+    </div>
+
+    <div class="container">
+        <!-- ОБУЧАЮЩИЕ МАТЕРИАЛЫ -->
+        <div class="title-center">
+            <div class="section-title">⚠️ КАК РАБОТАЮТ МОШЕННИКИ</div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>📱 ЗВОНОК ИЗ «БАНКА»</h3>
+                <p>Вам звонят и говорят: <span class="danger">«Ваша карта заблокирована», «Оформлен кредит», «Подозрительная операция»</span>.</p>
+                <p>Просят назвать <strong>код из СМС</strong> или перевести деньги на <strong>«безопасный счёт»</strong>.</p>
+                <p class="safe">✅ ПРАВИЛЬНО: Положить трубку и перезвонить в банк самим по номеру с карты.</p>
+            </div>
+
+            <div class="card">
+                <h3>👨‍👩‍👧‍👦 ЗВОНОК «ОТ РОДСТВЕННИКА»</h3>
+                <p>Говорят: <span class="danger">«Я попал в ДТП», «Меня задержали», «Срочно нужны деньги»</span>. Часто с поддельным голосом.</p>
+                <p>Давят на страх и просят перевести деньги курьеру или на карту.</p>
+                <p class="safe">✅ ПРАВИЛЬНО: Перезвонить родственнику по его старому номеру телефона.</p>
+            </div>
+
+            <div class="card">
+                <h3>💻 КОМПЬЮТЕР ЗАБЛОКИРОВАН</h3>
+                <p>На экране окно: <span class="danger">«Ваш компьютер заблокирован. Позвоните по номеру...»</span></p>
+                <p>Требуют заплатить за разблокировку.</p>
+                <p class="safe">✅ ПРАВИЛЬНО: Выключить компьютер кнопкой, потом включить и позвать соседа с антивирусом.</p>
+            </div>
+
+            <div class="card">
+                <h3>🎁 ВЫИГРЫШ ИЛИ ЛОТЕРЕЯ</h3>
+                <p>Сообщают: <span class="danger">«Вы выиграли миллион! Но нужно оплатить налог»</span>.</p>
+                <p>Вы не участвовали в лотерее, но вас уговаривают перевести деньги.</p>
+                <p class="safe">✅ ПРАВИЛЬНО: Игнорировать. За неучастие деньги не платят.</p>
+            </div>
+
+            <div class="card">
+                <h3>🔐 КОД ИЗ СМС</h3>
+                <p><span class="danger">НИКОГДА И НИКОМУ</span> не называйте код из СМС. Это как ключи от вашей квартиры.</p>
+                <p>Даже если звонят из поликлиники, соцзащиты или Госуслуг — это обман.</p>
+                <p class="safe">✅ Настоящие сотрудники никогда не просят код.</p>
+            </div>
+
+            <div class="card">
+                <h3>📦 ПОКУПКИ В ИНТЕРНЕТЕ</h3>
+                <p>Продавец просит: <span class="danger">«Переведите деньги напрямую на карту, будет скидка»</span>.</p>
+                <p>Или просят назвать CVV (три цифры на обороте карты).</p>
+                <p class="safe">✅ Платить только через официальную корзину маркетплейса. CVV никому не называть.</p>
+            </div>
+        </div>
+
+        <!-- ПАМЯТКА -->
+        <div class="memory-card">
+            <h3>📢 ГЛАВНЫЕ ПРАВИЛА (ЗАПОМНИТЕ НАВСЕГДА)</h3>
+            <ul class="rules-list">
+                <li><strong>Никому и никогда не называйте код из СМС</strong> — это ваша электронная подпись.</li>
+                <li><strong>Не переходите по ссылкам из сообщений</strong> от незнакомцев.</li>
+                <li><strong>Не переводите деньги на «безопасный счёт»</strong> — таких счетов не существует.</li>
+                <li><strong>Если торопят и пугают — кладите трубку</strong>. Мошенники давят на страх.</li>
+                <li><strong>Перезванивайте сами</strong> в банк, полицию или родственникам по старым номерам.</li>
+                <li><strong>Не продавайте и не давайте свой телефон в чужие руки</strong> даже на минуту.</li>
+                <li><strong>Если сомневаетесь — посоветуйтесь с детьми, внуками или соседями.</strong></li>
+            </ul>
+        </div>
+
+        <!-- ТЕСТ ПО КИБЕРБЕЗОПАСНОСТИ -->
+        <div class="test-section">
+            <h2>📝 ПРОВЕРЬ СЕБЯ: ТЕСТ ПО КИБЕРБЕЗОПАСНОСТИ</h2>
+            
+            <div id="testQuestions"></div>
+
+            <div class="test-buttons">
+                <button class="test-btn" id="checkTestBtn">✅ ПРОВЕРИТЬ ОТВЕТЫ</button>
+                <button class="test-btn" id="resetTestBtn">⟳ ОЧИСТИТЬ ВСЁ</button>
+            </div>
+
+            <div id="testResult" class="result-area"></div>
+        </div>
+
+        <!-- ДОПОЛНИТЕЛЬНЫЕ КНОПКИ ПОМОЩИ ВНИЗУ -->
+        <div style="text-align: center; margin: 30px 0;">
+            <div style="font-size: 1.5rem; font-weight: bold; margin-bottom: 15px;">📞 НУЖНА ПОМОЩЬ? ПОЗВОНИТЕ ПРЯМО СЕЙЧАС</div>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;">
+                <a href="tel:102" style="background: black; color: white; font-size: 1.3rem; font-weight: bold; padding: 12px 25px; text-decoration: none; border-radius: 50px; border: 2px solid white;">ПОЛИЦИЯ 102</a>
+                <a href="tel:112" style="background: black; color: white; font-size: 1.3rem; font-weight: bold; padding: 12px 25px; text-decoration: none; border-radius: 50px; border: 2px solid white;">СЛУЖБА 112</a>
+                <a href="tel:900" style="background: black; color: white; font-size: 1.3rem; font-weight: bold; padding: 12px 25px; text-decoration: none; border-radius: 50px; border: 2px solid white;">БАНК 900</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>🔒 БЕЗОПАСНОСТЬ ВАЖНА КАЖДОМУ! ЕСЛИ ВАМ ЗВОНЯТ И ПРОСЯТ ДЕНЬГИ ИЛИ КОД — ЭТО МОШЕННИКИ. ПОЛОЖИТЕ ТРУБКУ.</p>
+        <p style="margin-top: 10px;">© Кибербезопасность для пенсионеров | Будьте бдительны</p>
+    </div>
+
+    <script>
+        // Вопросы для теста (10 основных)
+        const testQuestions = [
+            { text: "1. Вам звонят из «банка» и просят назвать код из СМС, чтобы спасти деньги. Что делать?",
+              options: ["Назвать код — это сотрудник банка", "Положить трубку и перезвонить в банк самому", "Перевести деньги на безопасный счёт"],
+              correct: 1 },
+            { text: "2. Внук пишет в WhatsApp: «Срочно кинь 5000 рублей, я попал в беду». Ваши действия?",
+              options: ["Сразу перевести деньги", "Перезвонить внуку по его старому номеру телефона", "Попросить фото документов"],
+              correct: 1 },
+            { text: "3. На компьютере появилось окно: «Ваш компьютер заблокирован, позвоните по номеру». Что делать?",
+              options: ["Звонить по указанному номеру", "Выключить компьютер и позвать на помощь", "Заплатить деньги картой"],
+              correct: 1 },
+            { text: "4. Можно ли называть CVV (три цифры на обороте карты) незнакомому человеку по телефону?",
+              options: ["Можно, если он представился полицейским", "Никогда и никому", "Можно, если обещают пенсию"],
+              correct: 1 },
+            { text: "5. Вам сообщили, что вы выиграли в лотерею, но нужно оплатить налог 5000 рублей. Вы?",
+              options: ["Заплачу налог, выигрыш большой", "Не буду платить — я не участвовал в лотерее", "Пошлю паспорт для оформления"],
+              correct: 1 },
+            { text: "6. Звонит «следователь» и говорит, что родственник в ДТП, нужны деньги. Ваши действия?",
+              options: ["Перевести деньги, раз полиция", "Положить трубку и позвонить родственнику", "Заплатить половину суммы"],
+              correct: 1 },
+            { text: "7. Какой пароль самый безопасный для входа на Госуслуги?",
+              options: ["123456", "Дата рождения", "КошкаМурка_2024! (длинный, с буквами и цифрами)"],
+              correct: 2 },
+            { text: "8. Продавец на маркетплейсе предлагает скидку 50% при переводе денег напрямую на карту. Это?",
+              options: ["Хорошая экономия", "Мошенничество, платить только через площадку", "Можно перевести половину"],
+              correct: 1 },
+            { text: "9. Вам пришло СМС: «Ваша карта заблокирована, перейдите по ссылке». Что делать?",
+              options: ["Перейти по ссылке", "Позвонить в банк по номеру с карты", "Написать ответ на СМС"],
+              correct: 1 },
+            { text: "10. Код из СМС, который приходит на телефон — это?",
+              options: ["Можно сказать другу", "Ключ от вашего кошелька, никому не называть", "Можно сказать врачу из поликлиники"],
+              correct: 1 }
+        ];
+
+        let userAnswers = new Array(testQuestions.length).fill(null);
+
+        function renderTest() {
+            const container = document.getElementById('testQuestions');
+            if (!container) return;
+            let html = '';
+            for (let i = 0; i < testQuestions.length; i++) {
+                const q = testQuestions[i];
+                html += `<div class="question-block" data-qidx="${i}">
+                            <div class="question-text">${q.text}</div>
+                            <div class="answers">`;
+                for (let optIdx = 0; optIdx < q.options.length; optIdx++) {
+                    const isChecked = (userAnswers[i] === optIdx);
+                    const checkedAttr = isChecked ? 'checked' : '';
+                    html += `<div class="answer-option" data-q="${i}" data-opt="${optIdx}">
+                                <input type="radio" name="q${i}" id="q${i}_${optIdx}" value="${optIdx}" ${checkedAttr}>
+                                <label for="q${i}_${optIdx}">${q.options[optIdx]}</label>
+                             </div>`;
+                }
+                html += `</div></div>`;
+            }
+            container.innerHTML = html;
+
+            // Обработчики кликов на блоки ответов
+            document.querySelectorAll('.answer-option').forEach(block => {
+                const radio = block.querySelector('input[type="radio"]');
+                if (radio) {
+                    block.addEventListener('click', (e) => {
+                        if (e.target.tagName !== 'INPUT') {
+                            radio.checked = true;
+                            const changeEvent = new Event('change', { bubbles: true });
+                            radio.dispatchEvent(changeEvent);
+                        }
+                    });
+                    radio.addEventListener('change', (e) => {
+                        const qIdx = parseInt(block.dataset.q);
+                        const optVal = parseInt(radio.value);
+                        if (radio.checked) {
+                            userAnswers[qIdx] = optVal;
+                        }
+                    });
+                }
+            });
+        }
+
+        function checkTest() {
+            let correctCount = 0;
+            let details = [];
+            for (let i = 0; i < testQuestions.length; i++) {
+                const isCorrect = (userAnswers[i] === testQuestions[i].correct);
+                if (isCorrect) correctCount++;
+                const correctText = testQuestions[i].options[testQuestions[i].correct];
+                const status = isCorrect ? "✅ Верно" : "❌ Неверно";
+                details.push(`
+                    <div style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+                        <strong>${testQuestions[i].text}</strong><br>
+                        ${status} — Правильный ответ: «${correctText}»
+                    </div>
+                `);
+            }
+            const percent = Math.round((correctCount / testQuestions.length) * 100);
+            let comment = "";
+            if (percent === 100) comment = "🏆 ОТЛИЧНО! Вы хорошо защищены от мошенников. Так держать!";
+            else if (percent >= 70) comment = "👍 ХОРОШО! Но повторите памятку, особенно про код из СМС.";
+            else comment = "⚠️ ВНИМАНИЕ! Вы в группе риска. Внимательно прочитайте памятку ещё раз и запомните: код из СМС никому не называть!";
+
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = `
+                <div class="result-score">РЕЗУЛЬТАТ: ${correctCount} ИЗ ${testQuestions.length} (${percent}%)</div>
+                <div class="result-feedback">
+                    <strong>${comment}</strong><br><br>
+                    <strong>📖 РАЗБОР ОТВЕТОВ:</strong><br>
+                    ${details.join('')}
+                    <hr>
+                    <div style="background: #f0f0f0; padding: 15px; border-radius: 15px; margin-top: 15px;">
+                        <strong>🔔 ЗАПОМНИТЕ ГЛАВНОЕ:</strong> Если просят код из СМС, данные карты или перевод денег — кладите трубку и звоните по номерам 102, 112 или в банк!
+                    </div>
+                </div>
+            `;
+            resultDiv.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function resetTest() {
+            userAnswers.fill(null);
+            renderTest();
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.style.display = "none";
+            resultDiv.innerHTML = "";
+            window.scrollTo({ top: document.querySelector('.test-section').offsetTop - 20, behavior: "smooth" });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTest();
+            const checkBtn = document.getElementById('checkTestBtn');
+            const resetBtn = document.getElementById('resetTestBtn');
+            if (checkBtn) checkBtn.addEventListener('click', checkTest);
+            if (resetBtn) resetBtn.addEventListener('click', resetTest);
+        });
+    </script>
+</body>
+</html>
